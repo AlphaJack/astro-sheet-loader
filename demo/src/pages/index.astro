@@ -3,12 +3,12 @@ import Table from "../components/Table.astro";
 
 // manual list of collections from content.config.ts
 const collectionNames = [
-	"crm",
-	"toContact",
-	"sheetName",
-	"shiftedHours",
-	// beware of errors:
-	/*
+  "crm",
+  "toContact",
+  "sheetName",
+  "shiftedHours",
+  // beware of errors:
+  /*
   "badDocument",
   "badQuery",
   "badRange",
@@ -28,6 +28,8 @@ const collectionNames = [
   <body>
     <h1>Tables generated from Astro Sheet Loader</h1>
     {/* Generate one table per collection */}
-    {collectionNames.map((collection) => <Table collection={collection} />)}
+    {collectionNames.map((collection) => (
+      <Table collection={collection} />
+    ))}
   </body>
 </html>
