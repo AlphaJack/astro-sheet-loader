@@ -1,46 +1,40 @@
 ---
-import {
-	type CollectionKey,
-	type CollectionEntry,
-	getCollection,
-} from "astro:content";
+import { type CollectionKey, type CollectionEntry, getCollection } from "astro:content";
 
 interface Props {
-	collection: CollectionKey;
+  collection: CollectionKey;
 }
 
 const { collection } = Astro.props as Props;
 let entries: CollectionEntry<any>[] = [];
 
 try {
-	entries = await getCollection(collection);
+  entries = await getCollection(collection);
 } catch (error) {
-	console.error(`Collection ${collection} does not exist.`);
-	return;
+  console.error(`Collection ${collection} does not exist.`);
+  return;
 }
 ---
 
 <h2>Table for {collection}</h2>
-{
-  entries.length > 0 ? (
-    <table>
-      <tr id={`${collection}-columns`}>
-        {Object.keys(entries[0].data).map((column) => (
-          <th>{column}</th>
+{entries.length > 0 ? (
+  <table>
+    <tr id={`${collection}-columns`}>
+      {Object.keys(entries[0].data).map((column) => (
+        <th>{column}</th>
+      ))}
+    </tr>
+    {entries.map((row) => (
+      <tr id={`${collection}-${row.id}`}>
+        {Object.values(row.data).map((value) => (
+          <td>{value}</td>
         ))}
       </tr>
-      {entries.map((row) => (
-        <tr id={`${collection}-${row.id}`}>
-          {Object.values(row.data).map((value) => (
-            <td>{value}</td>
-          ))}
-        </tr>
-      ))}
-    </table>
-  ) : (
-    <p>No data available for collection {collection}.</p>
-  )
-}
+    ))}
+  </table>
+) : (
+  <p>No data available for collection {collection}.</p>
+)}
 
 <style>
   table {

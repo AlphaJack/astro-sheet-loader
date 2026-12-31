@@ -43,7 +43,7 @@
     "prepack": "vp pack && cp ../../README.md ."
   },
   "devDependencies": {
-    "astro": "^7.4.4"
+    "astro": "^7.4.7"
   },
   "peerDependencies": {
     "astro": "^6.0.0 || ^7.0.0"
